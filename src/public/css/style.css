@@ -1,0 +1,167 @@
+/* ===== GENERAL ===== */
+
+/* Makes width/height include padding and border (easier to size things) */
+* {
+    box-sizing: border-box;
+}
+
+/* Page background: a dark diagonal gradient */
+body {
+    background: linear-gradient(135deg, #0d0d0d, #1a1a1a);
+    margin: 0;                /* remove the default space around the page */
+    min-height: 100vh;        /* at least the full height of the window */
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', sans-serif;
+}
+
+/* Page title */
+h1 {
+    color: #fff;
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: 1px;      /* space between letters */
+    margin: 1.5em 0 1em;      /* top, sides, bottom */
+    text-shadow: 0 2px 8px rgba(255, 255, 255, 0.15);  /* soft glow */
+}
+
+/* ===== INPUT + ADD BUTTON ===== */
+
+/* Puts the input and the button side by side, centered */
+#btns {
+    display: flex;
+    justify-content: center;
+    gap: 0.8em;               /* space between the input and the button */
+}
+
+/* The text box where the user types the task */
+#box {
+    width: 35%;
+    min-width: 220px;         /* never smaller than this */
+    height: 2.6em;
+    border-radius: 10px;      /* rounded corners */
+    background-color: rgba(82, 82, 82, 0.5);   /* semi-transparent gray */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding-left: 1em;
+    outline: none;            /* removes the default focus outline */
+    font-size: 1em;
+    transition: border-color 0.2s ease, background-color 0.2s ease;  /* smooth color change */
+}
+
+/* When the user clicks inside the box: light blue border and darker background */
+#box:focus {
+    border-color: #b4e0f5;
+    background-color: rgba(82, 82, 82, 0.8);
+}
+
+/* Color of the hint text inside the box (needs a "placeholder" in the HTML to show) */
+#box::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* The "+" button */
+#btn {
+    border-radius: 10px;
+    cursor: pointer;          /* shows the hand cursor */
+    background-color: #2a2a2a;
+    color: white;
+    font-weight: 700;
+    padding: 0 1.4em;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: transform 0.2s ease-out, background-color 0.2s ease;
+}
+
+/* Mouse over the button: it grows a little and gets lighter */
+#btn:hover {
+    transform: scale(1.08);
+    background-color: #3d3d3d;
+}
+
+/* While clicking: it shrinks a little (a "pressed" feeling) */
+#btn:active {
+    transform: scale(0.97);
+}
+
+/* ===== TASK LIST ===== */
+
+/* Centers the list on the screen */
+.list-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 2em;
+    padding: 0 1em;
+}
+
+/* The <ul>: removes the bullets and sets the width */
+#list {
+    list-style: none;
+    padding: 0;
+    width: 45%;
+    min-width: 260px;
+}
+
+/* Each task card: text on the left, trash button on the right */
+#list .list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;   /* pushes text and button to opposite sides */
+    gap: 1em;
+    background: linear-gradient(90deg, rgb(38, 38, 38), rgb(30, 30, 30));
+    margin-top: 10px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border-left: 4px solid #c8e4f0;   /* light blue stripe on the left */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+/* The task text */
+#list li {
+    font-size: 18px;
+    color: white;
+    font-weight: 600;
+    font-family: Arial, Helvetica, sans-serif;
+    background: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    white-space: nowrap;          /* keeps the text on one line */
+    overflow: hidden;             /* hides the part that doesn't fit */
+    text-overflow: ellipsis;      /* shows "..." where the text was cut */
+}
+
+/* Mouse over a task: it grows a little and gets lighter */
+.list-item:hover {
+    transform: scale(1.02);
+    background: linear-gradient(90deg, rgb(55, 55, 55), rgb(45, 45, 45));
+}
+
+/* All buttons: remove the default gray look */
+button {
+    background: none;
+    border: none;
+}
+
+/* ===== TRASH ICON ===== */
+
+/* Red trash icon */
+.fa-trash {
+    color: #ff5c5c;
+    font-size: 1.1em;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+/* Mouse over the icon: bigger, lighter red and hand cursor */
+.fa-trash:hover {
+    transform: scale(1.25);
+    color: #ff8080;
+    cursor: pointer;
+}
+
+/* ===== SMALL SCREENS ===== */
+
+/* If the window is 600px wide or less, the input and list use 80% of the width */
+@media (max-width: 600px) {
+    #box, #list {
+        width: 80%;
+    }
+}

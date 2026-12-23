@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Allows accents and special characters -->
+    <meta charset="UTF-8">
+    <!-- Makes the page fit the screen size -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Title of the window -->
+    <title>Astro App</title>
+    <!-- Our own styles (colors, sizes, animations) -->
+    <link rel="stylesheet" href="../public/css/style.css">
+    <!-- Font Awesome: a library with ready-made icons (we use the trash icon) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+           
+</head>
+<body>
+       <!-- Page title -->
+       <h1>Lista - Astro   </h1>
+
+    <!-- Input box + add button -->
+    <div id="btns">
+        <!-- The user types the task here -->
+        <input type="text" id="box">
+        <!-- When clicked, it runs the add() function from app.js -->
+        <button id="btn" onclick="add()">
+            +
+        </button>
+    </div>
+    
+    <!-- Area where the list of tasks appears -->
+    <div class="list-container">
+        <ul id="list">
+            <!-- Example of how ONE task looks. app.js creates these items with code,
+                 so this block stays commented out (just as a model). -->
+            <!-- <div class="list-item">
+                <li>varrer o chão</li>
+                 <button class="x" onclick="remove()"><i class="fa-solid fa-trash"></i></button>
+            </div> -->
+        </ul>
+    </div>
+
+    <!-- Our JavaScript. It goes at the end so the page loads first -->
+    <script src="../public/js/app.js"></script>
+</body>
+</html>

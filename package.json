@@ -1,0 +1,24 @@
+{
+  "name": "electronastro",
+  "version": "1.0.0",
+  "description": "tuturial electron",
+  "homepage": "https://github.com/DevAstro13/electron#readme",
+  "bugs": {
+    "url": "https://github.com/DevAstro13/electron/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DevAstro13/electron.git"
+  },
+  "license": "MIT ",
+  "author": "AstroFx Kobys",
+  "type": "commonjs",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^44.1.0"
+  }
+}
