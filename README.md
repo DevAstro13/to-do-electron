@@ -45,8 +45,8 @@ npm start
         ├── css
         │   └── style.css    # Styles
         ├── js
-        │   └── app.js       # To-do list logic
-        └── img              # App icons
+            └── app.js       # To-do list logic
+        
 ```
 
 ## How it works
